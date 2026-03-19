@@ -1,4 +1,4 @@
-import { Cafe, QuizAnswers, ScoredCafe } from '@/types';
+import { QuizAnswers, ScoredCafe } from '@/types';
 import { CAFES } from '@/data/cafes';
 
 export function scoreCafes(answers: QuizAnswers): ScoredCafe[] {
