@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cream: 250 246 238;
+    --terracotta: 247 125 89;
+    --espresso: 74 54 42;
+    --sage: 116 134 96;
+  }
+  
+  body {
+    @apply bg-cream-100 text-espresso-700 font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-terracotta-500 text-white px-8 py-4 rounded-full font-semibold 
+           hover:bg-terracotta-600 transition-all shadow-lg;
+  }
+  
+  .btn-secondary {
+    @apply bg-espresso-600 text-cream-50 px-6 py-3 rounded-full font-medium
+           hover:bg-espresso-700 transition-all;
+  }
+  
+  .card {
+    @apply bg-white rounded-2xl shadow-md p-6 border border-cream-300;
+  }
+  
+  .quiz-option {
+    @apply bg-white border-2 border-cream-300 rounded-xl p-4 cursor-pointer
+           transition-all hover:border-terracotta-400 hover:shadow-md;
+  }
+  
+  .quiz-option.selected {
+    @apply border-terracotta-500 bg-terracotta-50 shadow-md;
+  }
+}
+
+/* Barcelona tile pattern overlay */
+.mosaic-bg {
+  background-image: 
+    linear-gradient(45deg, transparent 48%, rgba(232, 93, 56, 0.03) 48%, rgba(232, 93, 56, 0.03) 52%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(116, 134, 96, 0.03) 48%, rgba(116, 134, 96, 0.03) 52%, transparent 52%);
+  background-size: 40px 40px;
+}
+
+/* Coffee steam animation */
+@keyframes steam {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-10px) scale(1.1);
+    opacity: 0.3;
+  }
+}
+
+.animate-steam {
+  animation: steam 3s ease-in-out infinite;
+}
+
+/* Coffee cup fill animation */
+@keyframes fillCup {
+  0% {
+    height: 0%;
+  }
+  100% {
+    height: 100%;
+  }
+}
+
+.animate-fill {
+  animation: fillCup 1s ease-out forwards;
+}
